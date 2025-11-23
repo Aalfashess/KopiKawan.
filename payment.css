@@ -1,0 +1,516 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Palet Warna Baru (Elegant Brown & Gold):
+   - Cokelat Tua (Primary): #4E342E (Dark Brown/Coffee)
+   - Kuning Gading/Emas (Accent): #CBA135 (Muted Gold)
+   - Latar Belakang: #F8F4EF (Off-White/Krem)
+   - Teks & Border Netral: #555555, #dddddd, #eee
+*/
+
+body {
+  background-color: #f8f4ef; /* Off-White/Krem background */
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 30px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4e342e; /* Cokelat Tua */
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #555555;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #4e342e; /* Cokelat Tua saat hover */
+}
+
+.payment-container {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.order-summary {
+  flex: 1;
+  background-color: white;
+  border-radius: 12px; /* Ditingkatkan */
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-summary h2 {
+  margin-bottom: 20px;
+  color: #4e342e; /* Cokelat Tua */
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.order-items {
+  margin-bottom: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.item-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-weight: 600;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-price {
+  color: #cba135; /* Emas sebagai harga */
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background-color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.3s;
+  color: #4e342e; /* Cokelat Tua untuk tombol */
+}
+
+.quantity-btn:hover {
+  background-color: #f5f5f5;
+  border-color: #cba135; /* Border Emas saat hover */
+}
+
+.quantity-value {
+  margin: 0 10px;
+  font-weight: 500;
+  min-width: 24px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.remove-btn {
+  background: #dc3545;
+  border: none;
+  padding: 5px 10px;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.remove-btn:hover {
+  background: #c82333;
+}
+
+.order-total {
+  background-color: #f8f4ef; /* Krem */
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.total-row.final {
+  font-weight: bold;
+  font-size: 18px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  margin-top: 10px;
+  color: #4e342e; /* Cokelat Tua untuk total akhir */
+}
+
+.payment-methods {
+  flex: 1;
+  background-color: white;
+  border-radius: 12px; /* Ditingkatkan */
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.payment-methods h2 {
+  margin-bottom: 20px;
+  color: #4e342e; /* Cokelat Tua */
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.order-type-selection {
+  margin-bottom: 20px;
+}
+
+.order-type-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.order-type-options {
+  display: flex;
+  gap: 10px;
+}
+
+.order-type-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.order-type-btn:hover {
+  border-color: #cba135; /* Emas saat hover */
+}
+
+.order-type-btn.selected {
+  border-color: #4e342e; /* Cokelat Tua saat dipilih */
+  background-color: rgba(78, 52, 46, 0.1); /* Cokelat muda transparan */
+  color: #4e342e;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px; /* Ditingkatkan */
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.payment-option:hover {
+  border-color: #cba135; /* Emas saat hover */
+}
+
+.payment-option.selected {
+  border-color: #4e342e; /* Cokelat Tua saat dipilih */
+  background-color: rgba(78, 52, 46, 0.05); /* Cokelat muda transparan */
+}
+
+.payment-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  font-size: 20px;
+  color: #4e342e; /* Warna ikon Cokelat Tua */
+}
+
+.payment-details {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f4ef; /* Krem */
+  border-radius: 8px;
+  display: none;
+}
+
+.payment-details.active {
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/** 🌟 ELEGANSI TOMBOL BAYAR UTAMA 🌟 **/
+.pay-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #4e342e; /* Cokelat Tua kaya */
+  color: white;
+  border: none;
+  border-radius: 10px; /* Sudut lebih lembut */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Bayangan yang halus dan elegan */
+}
+
+.pay-button:hover {
+  background-color: #cba135; /* Emas saat hover */
+  color: #4e342e; /* Ubah teks menjadi cokelat tua saat hover */
+  box-shadow: 0 6px 12px rgba(203, 161, 53, 0.5); /* Bayangan emas yang lebih menonjol */
+}
+
+.pay-button:disabled {
+  background-color: #cccccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/** 🌟 AKHIR ELEGANSI TOMBOL BAYAR UTAMA 🌟 **/
+
+.back-button {
+  padding: 10px 20px;
+  background-color: #795548; /* Cokelat sekunder yang lebih terang */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 20px;
+}
+
+.back-button:hover {
+  background-color: #6d4c41;
+}
+
+.success-notification {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.success-notification.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.notification-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.notification-icon {
+  font-size: 50px;
+  color: #28a745;
+  margin-bottom: 20px;
+}
+
+.notification-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.notification-message {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.home-button {
+  padding: 10px 20px;
+  background-color: #4e342e; /* Cokelat Tua */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.home-button:hover {
+  background-color: #6d4c41;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.empty-cart i {
+  font-size: 50px;
+  margin-bottom: 20px;
+  color: #ddd;
+}
+
+.cart-empty-message {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .payment-container {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-image {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .item-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .order-type-options {
+    flex-direction: column;
+  }
+}
+.delivery-address {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f8f4ef;
+  border-radius: 8px;
+  border-left: 4px solid #cba135;
+}
+
+.delivery-address h3 {
+  color: #4e342e;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.delivery-address textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  resize: vertical;
+}
+
+/* Responsive design untuk form alamat */
+@media (max-width: 768px) {
+  .order-type-options {
+    flex-direction: column;
+  }
+
+  .delivery-address {
+    padding: 15px;
+  }
+}
